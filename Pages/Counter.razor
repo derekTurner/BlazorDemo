@@ -1,0 +1,39 @@
+﻿@page "/counter"
+
+<h1>Counter</h1>
+
+<p role="status">Current count: @currentCount</p>
+<button class="btn btn-primary" @onclick="IncrementCount">Click me</button><br /><br />
+
+<EditForm Model="@model" OnValidSubmit="Submit">
+  <DataAnnotationsValidator />
+
+  <div class="mb-3">
+    <label class="form-label">Name</label>
+    <InputText class="form-control" @bind-Value="model.Name" />
+    <ValidationMessage For="() => model.Name" />
+  </div>
+
+  <button class="btn btn-primary" type="submit">Submit</button>
+</EditForm>
+
+@if (!string.IsNullOrWhiteSpace(submittedName))
+{
+  <br /><div class="alert alert-success">Hello, @submittedName!</div>
+}
+
+@code {
+  private int currentCount = 0;
+  private MyModel model = new();
+  private string? submittedName;
+
+  private void IncrementCount() => currentCount++;
+  private void Submit() => submittedName = model.Name;
+
+  public class MyModel
+  {
+    [Required]
+    [StringLength(50)]
+    public string Name { get; set; } = "";
+  }
+}
